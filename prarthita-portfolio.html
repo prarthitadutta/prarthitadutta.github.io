@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prarthita Dutta — Code & Art</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --beige: #F5EFE4;
+    --beige-dark: #EDE4D3;
+    --beige-mid: #D9CEBB;
+    --coffee: #8B6B4A;
+    --coffee-dark: #5C4230;
+    --wine: #6B2D3E;
+    --wine-deep: #4A1E2B;
+    --wine-light: #8B3D52;
+    --ink: #1C1410;
+    --ink-soft: #3D2E26;
+    --muted: #9A8878;
+    --cream: #FAF6EF;
+    --white: #FDFAF6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--beige);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--wine);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.2s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid var(--wine-light);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94), opacity 0.3s;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(245,239,228,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(139,107,74,0.12);
+  }
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--coffee-dark);
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--wine); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 6rem 3rem 4rem 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--wine);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--wine);
+  }
+
+  .hero-role {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .manifesto {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--wine);
+    padding-left: 1.5rem;
+    max-width: 440px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+  .manifesto span {
+    color: var(--wine);
+    font-weight: 500;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn-primary {
+    padding: 0.75rem 2rem;
+    background: var(--wine);
+    color: var(--beige);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--wine-deep); transform: translateY(-2px); }
+  .btn-ghost {
+    padding: 0.75rem 2rem;
+    background: transparent;
+    color: var(--coffee-dark);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--beige-mid);
+    cursor: none;
+    transition: border-color 0.3s, color 0.3s, transform 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--wine-light); color: var(--wine); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-art {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18vw;
+    font-weight: 600;
+    color: rgba(107,45,62,0.06);
+    user-select: none;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    z-index: 0;
+  }
+
+  .hero-circle {
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: var(--beige-dark);
+    border: 1px solid rgba(139,107,74,0.2);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    animation: fadeIn 1s 0.4s both;
+  }
+
+  .hero-circle-inner {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--wine);
+    opacity: 0.6;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-float-tag {
+    position: absolute;
+    background: var(--wine);
+    color: var(--beige);
+    padding: 0.5rem 1.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .hero-float-tag.t1 { top: 30%; right: 8%; animation: floatIn 0.7s 1s both; }
+  .hero-float-tag.t2 { bottom: 28%; left: 5%; animation: floatIn 0.7s 1.2s both; background: var(--coffee); }
+  .hero-float-tag.t3 { top: 20%; left: 10%; animation: floatIn 0.7s 1.4s both; background: transparent; border: 1px solid var(--beige-mid); color: var(--muted); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--muted);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--wine);
+    animation: slideRight 2s 2s infinite;
+  }
+
+  /* Section base */
+  section { padding: 7rem 6rem; }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--wine);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; color: var(--wine); }
+
+  /* About */
+  #about {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-strengths {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .strength-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--white);
+    border-left: 3px solid var(--wine);
+    transition: transform 0.3s;
+  }
+  .strength-item:hover { transform: translateX(6px); }
+  .strength-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--wine-light);
+    opacity: 0.4;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .strength-text h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--coffee-dark);
+    margin-bottom: 0.3rem;
+  }
+  .strength-text p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .about-right p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+  }
+  .about-right p:last-of-type { margin-bottom: 0; }
+
+  /* Projects */
+  #projects {
+    background: var(--beige);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 0;
+  }
+
+  .project-card {
+    background: var(--white);
+    border: 1px solid rgba(139,107,74,0.15);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.4s;
+    cursor: none;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(74,30,43,0.1);
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--wine);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-year {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .project-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid rgba(107,45,62,0.25);
+    color: var(--wine);
+  }
+  .project-link {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--coffee);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+    transition: color 0.3s;
+  }
+  .project-link:hover { color: var(--wine); }
+
+  .project-accent {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem;
+    font-weight: 600;
+    color: rgba(107,45,62,0.04);
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* Poem section */
+  #poem {
+    background: var(--wine-deep);
+    color: var(--beige);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    padding: 7rem 6rem;
+  }
+
+  .poem-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,239,228,0.4);
+    margin-bottom: 1rem;
+  }
+  .poem-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--beige);
+    margin-bottom: 2.5rem;
+    line-height: 1.3;
+  }
+  .poem-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 2.1;
+    color: rgba(245,239,228,0.85);
+    white-space: pre-line;
+  }
+  .poem-text .stanza-break {
+    display: block;
+    height: 1rem;
+  }
+
+  .poem-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .poem-note {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba(245,239,228,0.6);
+    font-style: italic;
+    border-left: 1px solid rgba(245,239,228,0.2);
+    padding-left: 1.5rem;
+  }
+
+  /* Calligraphy */
+  #calligraphy {
+    background: var(--beige-dark);
+    padding: 7rem 6rem;
+  }
+
+  .calli-intro {
+    max-width: 500px;
+    margin-bottom: 3rem;
+  }
+  .calli-intro p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .calli-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 1.5rem;
+  }
+  .calli-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid rgba(139,107,74,0.15);
+    aspect-ratio: 4/3;
+  }
+  .calli-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+    filter: sepia(15%) contrast(1.05);
+  }
+  .calli-item:hover img { transform: scale(1.04); }
+  .calli-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(transparent, rgba(28,20,16,0.7));
+    color: var(--beige);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .calli-item:hover .calli-overlay { opacity: 1; }
+  .calli-overlay span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+  }
+
+  /* Currently */
+  #currently {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .currently-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(139,107,74,0.15);
+    border: 1px solid rgba(139,107,74,0.15);
+  }
+  .currently-item {
+    background: var(--white);
+    padding: 1.8rem;
+    transition: background 0.3s;
+  }
+  .currently-item:hover { background: var(--beige); }
+  .currently-cat {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--wine);
+    margin-bottom: 0.6rem;
+  }
+  .currently-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .currently-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    line-height: 1.5;
+  }
+
+  /* Contact */
+  #contact {
+    background: var(--beige);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: rgba(139,107,74,0.15);
+    border: 1px solid rgba(139,107,74,0.15);
+    margin-top: 2rem;
+  }
+  .contact-link-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+    background: var(--white);
+    text-decoration: none;
+    color: var(--ink);
+    transition: background 0.3s, padding-left 0.3s;
+    cursor: none;
+  }
+  .contact-link-item:hover {
+    background: var(--wine);
+    color: var(--beige);
+    padding-left: 2rem;
+  }
+  .contact-link-item:hover .contact-link-label { color: rgba(245,239,228,0.6); }
+  .contact-link-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.3s;
+  }
+  .contact-link-val {
+    font-size: 0.9rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+  }
+  .contact-link-arrow {
+    font-size: 0.9rem;
+    transition: transform 0.3s;
+  }
+  .contact-link-item:hover .contact-link-arrow { transform: translateX(4px); }
+
+  .contact-right p {
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--wine-deep);
+    color: rgba(245,239,228,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+  footer span { color: var(--wine-light); }
+
+  /* Divider */
+  .section-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--wine);
+    margin-bottom: 2rem;
+    opacity: 0.5;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideRight {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 5rem 2rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 3rem; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    .hero-right { display: none; }
+    #about, #contact, #currently { grid-template-columns: 1fr; gap: 3rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    #poem { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
+    .calli-grid { grid-template-columns: 1fr; }
+    .currently-grid { grid-template-columns: 1fr; }
+    .scroll-hint { left: 2rem; }
+    #calligraphy { padding: 5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-name">Prarthita Dutta</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#poem">Poems</a></li>
+    <li><a href="#calligraphy">Calligraphy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-tag">CSE Undergrad · Developer · Poet</p>
+    <h1 class="hero-name">Prarthita<br><em>Dutta.</em></h1>
+    <p class="hero-role">Software Developer &amp; Creative Soul</p>
+    <blockquote class="manifesto">
+      She never looked nice. She looked like art and syntax; and code &amp; art was never supposed to look nice; they were supposed to make you <span>feel something.</span>
+    </blockquote>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-art">
+      <div class="hero-bg-text">PD</div>
+      <div class="hero-circle">
+        <span class="hero-circle-inner">पारो</span>
+      </div>
+      <div class="hero-float-tag t1">Full-Stack Dev</div>
+      <div class="hero-float-tag t2">Spoken Word</div>
+      <div class="hero-float-tag t3">Calligraphy</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-line"></span>
+    Scroll
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div>
+    <p class="section-label reveal">About Me</p>
+    <h2 class="section-title reveal reveal-delay-1">The person<br>behind the <em>code.</em></h2>
+    <div class="section-divider reveal reveal-delay-2"></div>
+    <div class="about-strengths">
+      <div class="strength-item reveal reveal-delay-1">
+        <span class="strength-num">01</span>
+        <div class="strength-text">
+          <h4>The Observer</h4>
+          <p>I notice things others walk past. That attention to detail shapes both my code and my craft — the bug in the logic, the metaphor in the mundane.</p>
+        </div>
+      </div>
+      <div class="strength-item reveal reveal-delay-2">
+        <span class="strength-num">02</span>
+        <div class="strength-text">
+          <h4>Committed to the End</h4>
+          <p>Once I'm in, I'm in. By hook or by crook — day and night if needed — I deliver on every commitment, regardless of the mountain ahead.</p>
+        </div>
+      </div>
+      <div class="strength-item reveal reveal-delay-3">
+        <span class="strength-num">03</span>
+        <div class="strength-text">
+          <h4>Cross-Disciplinary Thinker</h4>
+          <p>A developer who writes poetry and a poet who writes code — the overlap isn't a contradiction, it's a superpower.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right">
+    <p class="reveal">I'm Prarthita — a CSE undergraduate, a talker, an observer, and a maker of things both technical and emotional. I build full-stack applications and spoken word performances with the same energy: obsessive attention, iterative drafts, and a refusal to stop until it <em>feels right.</em></p>
+    <p class="reveal reveal-delay-1">My world runs on two tracks — by day, DSA problems and system architecture; by night, Himu novels and half-finished poems. I do calligraphy when the words need to be seen as much as heard. I perform spoken word when the page isn't enough.</p>
+    <p class="reveal reveal-delay-2">I'm currently building something focused on mental health — because the best software comes from the places you care about most.</p>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <p class="section-label reveal">Work</p>
+  <h2 class="section-title reveal reveal-delay-1">Things I've <em>built.</em></h2>
+  <div class="section-divider reveal reveal-delay-2"></div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-year">August 2025</div>
+      <h3 class="project-name">Student Result Management System</h3>
+      <p class="project-desc">A full-stack web application with RESTful APIs supporting complete CRUD operations on student records — automatic grade calculation, real-time result rendering, and a clean separation between a modular Express.js backend and a responsive HTML/CSS/JS frontend.</p>
+      <div class="project-tags">
+        <span class="tag">Node.js</span>
+        <span class="tag">Express.js</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">REST API</span>
+        <span class="tag">JavaScript</span>
+      </div>
+      <a href="https://github.com/prarthitadutta" target="_blank" class="project-link">View on GitHub →</a>
+      <div class="project-accent">01</div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-year">December 2025</div>
+      <h3 class="project-name">Women Safety Detection Bracelet</h3>
+      <p class="project-desc">A Raspberry Pi-based wearable that reads real-time sensor data, classifies distress conditions via threshold logic, and triggers emergency alerts. Led full hardware-software integration and iterative QA cycles — where distributed systems meet a cause that matters.</p>
+      <div class="project-tags">
+        <span class="tag">Raspberry Pi</span>
+        <span class="tag">Python</span>
+        <span class="tag">Embedded Systems</span>
+        <span class="tag">IoT</span>
+        <span class="tag">Sensor Integration</span>
+      </div>
+      <a href="https://github.com/prarthitadutta" target="_blank" class="project-link">View on GitHub →</a>
+      <div class="project-accent">02</div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-3" style="grid-column: 1 / -1; background: var(--beige-dark); border: 1px dashed rgba(107,45,62,0.3);">
+      <div class="project-year">In Progress · 2026</div>
+      <h3 class="project-name">Mental Health Platform <span style="font-size:0.8rem; font-family:'DM Sans',sans-serif; color:var(--wine); font-weight:400; font-style:normal;">(Upcoming)</span></h3>
+      <p class="project-desc">Something I'm currently building — quietly, carefully, with the kind of obsession I reserve for things that matter. A platform that makes mental health support more human, more accessible. Details soon.</p>
+      <div class="project-tags">
+        <span class="tag">In Development</span>
+        <span class="tag">Mental Health Tech</span>
+      </div>
+      <div class="project-accent">03</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Poem -->
+<section id="poem">
+  <div>
+    <p class="poem-label reveal">From the Notebook</p>
+    <h2 class="poem-title reveal reveal-delay-1">"If You Break It,<br>It's Yours"</h2>
+    <div class="section-divider" style="background:rgba(245,239,228,0.3); margin-bottom:2rem;"></div>
+    <div class="poem-text reveal reveal-delay-2">I went to a perfume shop.
+I saw a sign
+"If you break it, it's yours".
+It wasn't a choice.
+If you break it, you own it.
+doesn't matter if you want it,
+doesn't matter if you don't like it,
+or even don't need it.
+Whatever you break, is yours.
+<span class="stanza-break"></span>
+made me think,
+no wonder, broken hearts
+are still owned by those
+who break it.
+it's not a choice.</div>
+    <p style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,239,228,0.3); margin-top:2rem;" class="reveal reveal-delay-3">— Prarthita Dutta</p>
+  </div>
+  <div class="poem-right reveal reveal-delay-2">
+    <p class="poem-note">I write poetry the way I debug code — by staring at the same thing from fifteen different angles until something gives. Spoken word is how I perform it. Calligraphy is how I slow it down.</p>
+    <p class="poem-note" style="margin-top:1.5rem;">Currently working on a set called <em>"Dilli, Kolkata, or You?"</em> — which may or may not be about geography.</p>
+    <div style="margin-top:3rem; padding: 2rem; border: 1px solid rgba(245,239,228,0.1); background: rgba(245,239,228,0.04);">
+      <p style="font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,239,228,0.3); margin-bottom:0.75rem;">Find my work</p>
+      <a href="https://www.instagram.com/wahi.tumhari.paro" target="_blank" style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--beige); text-decoration:none; border-bottom: 1px solid rgba(245,239,228,0.3); padding-bottom:2px;">@wahi.tumhari.paro ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- Calligraphy -->
+<section id="calligraphy">
+  <p class="section-label reveal">Craft</p>
+  <h2 class="section-title reveal reveal-delay-1">When words need<br>to be <em>seen.</em></h2>
+  <div class="section-divider reveal reveal-delay-2"></div>
+  <div class="calli-intro reveal reveal-delay-2">
+    <p>Calligraphy is where code and poetry meet — the patience of a loop, the precision of syntax, and the feeling of ink hitting paper just right.</p>
+  </div>
+  <div class="calli-grid reveal reveal-delay-3">
+    <div class="calli-item">
+      <img src="WhatsApp_Image_2026-04-08_at_23_52_02__1_.jpeg" alt="hearts are fragile — calligraphy by Prarthita">
+      <div class="calli-overlay"><span>"hearts are fragile" — Spring '24</span></div>
+    </div>
+    <div class="calli-item">
+      <img src="WhatsApp_Image_2026-04-08_at_23_52_02.jpeg" alt="my heart still takes time — calligraphy by Prarthita">
+      <div class="calli-overlay"><span>"my heart still takes time to say your name without a slur" — Jan '23</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Currently -->
+<section id="currently">
+  <div>
+    <p class="section-label reveal">Right Now</p>
+    <h2 class="section-title reveal reveal-delay-1">What I'm<br><em>obsessing over.</em></h2>
+    <div class="section-divider reveal reveal-delay-2"></div>
+  </div>
+  <div class="currently-grid reveal reveal-delay-2">
+    <div class="currently-item">
+      <p class="currently-cat">Studying</p>
+      <p class="currently-val">DSA, by Day</p>
+      <p class="currently-sub">Trees, graphs, and dynamic programming — one problem at a time.</p>
+    </div>
+    <div class="currently-item">
+      <p class="currently-cat">Reading</p>
+      <p class="currently-val">Himu, by Night</p>
+      <p class="currently-sub">Humayun Ahmed's wandering philosopher — always, endlessly.</p>
+    </div>
+    <div class="currently-item">
+      <p class="currently-cat">Building</p>
+      <p class="currently-val">Mental Health Platform</p>
+      <p class="currently-sub">Something quiet, something important. Still cooking.</p>
+    </div>
+    <div class="currently-item">
+      <p class="currently-cat">Writing</p>
+      <p class="currently-val">"Dilli, Kolkata, or You?"</p>
+      <p class="currently-sub">A poetry set that may or may not be about geography.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div>
+    <p class="section-label reveal">Contact</p>
+    <h2 class="section-title reveal reveal-delay-1">Let's make<br>something <em>together.</em></h2>
+    <div class="section-divider reveal reveal-delay-2"></div>
+    <div class="contact-links reveal reveal-delay-3">
+      <a href="mailto:prarthitadutta.official07@gmail.com" class="contact-link-item">
+        <div>
+          <p class="contact-link-label">Email</p>
+          <p class="contact-link-val">prarthitadutta.official07@gmail.com</p>
+        </div>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <a href="https://www.linkedin.com/in/prarthita-dutta-974275312" target="_blank" class="contact-link-item">
+        <div>
+          <p class="contact-link-label">LinkedIn</p>
+          <p class="contact-link-val">Prarthita Dutta</p>
+        </div>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <a href="https://github.com/prarthitadutta" target="_blank" class="contact-link-item">
+        <div>
+          <p class="contact-link-label">GitHub</p>
+          <p class="contact-link-val">prarthitadutta</p>
+        </div>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <a href="https://www.instagram.com/wahi.tumhari.paro" target="_blank" class="contact-link-item">
+        <div>
+          <p class="contact-link-label">Instagram</p>
+          <p class="contact-link-val">@wahi.tumhari.paro</p>
+        </div>
+        <span class="contact-link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+  <div class="contact-right reveal reveal-delay-2">
+    <p>"Whether you're here for the code, the calligraphy, or just to see what a CSE student who reads Himu at midnight looks like — I'm glad you made it this far.</p>
+    <br>
+    <p>I'm open to collaborations, internships, and conversations that go somewhere unexpected."</p>
+    <br>
+    <p style="font-size:0.85rem; color:var(--muted); font-style:normal; font-family:'DM Sans',sans-serif;">— Prarthita</p>
+  </div>
+</section>
+
+<footer>
+  <p>Crafted with obsession &amp; ink — <span>Prarthita Dutta</span> · 2026</p>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+      ring.style.opacity = '0.8';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.opacity = '0.5';
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
